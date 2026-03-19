@@ -1,0 +1,7 @@
+streamlit
+SpeechRecognition
+deep-translator
+gTTs
+python-dotenv
+google-generativeai
+pyaudio
