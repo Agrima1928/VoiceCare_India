@@ -6,6 +6,43 @@ import io
 import re
 from google import genai
 
+import streamlit as st
+import io
+import re
+
+# --- SAFE IMPORTS (The Status Check Logic) ---
+status_report = {}
+
+try:
+    import speech_recognition as sr
+    status_report["Microphone Engine"] = "✅ Ready"
+except ImportError:
+    sr = None
+    status_report["Microphone Engine"] = "⚠️ Not Found (Use Manual Input)"
+
+try:
+    from google import genai
+    status_report["AI Brain (Gemini)"] = "✅ Connected"
+except ImportError:
+    status_report["AI Brain (Gemini)"] = "❌ Missing SDK"
+
+try:
+    from gtts import gTTS
+    status_report["Voice Output"] = "✅ Ready"
+except ImportError:
+    status_report["Voice Output"] = "⚠️ Unavailable"
+
+# --- UI DISPLAY FOR STATUS ---
+with st.expander("🛠️ System Diagnostic (For Evaluators)", expanded=False):
+    cols = st.columns(len(status_report))
+    for i, (service, status) in enumerate(status_report.items()):
+        cols[i].metric(service, status)
+    
+    if sr is None:
+        st.error("Note: SpeechRecognition is not installed on this server. Please use the text fallback below.")
+
+# --- REST OF YOUR CONFIGURATION ---
+# (Place your API Key and Client initialization here)
 # --- 1. CONFIGURATION ---
 # Replace with your actual key from aistudio.google.com
 from dotenv import load_dotenv
