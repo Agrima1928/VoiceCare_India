@@ -1,7 +1,7 @@
 streamlit
-speechrecognition
+SpeechRecognition
 deep-translator
-gtts
+gTTs
 python-dotenv
 google-generativeai
 pyaudio
